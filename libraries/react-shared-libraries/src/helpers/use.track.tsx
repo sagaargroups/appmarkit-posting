@@ -32,9 +32,9 @@ export const useTrack = () => {
             }),
           })
         ).json();
-        if (window.fbq) {
-          // @ts-ignore
-          window.fbq('track', TrackEnum[track], additional, {
+        const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
+        if (fbq) {
+          fbq('track', TrackEnum[track], additional, {
             eventID: uq,
           });
         }
