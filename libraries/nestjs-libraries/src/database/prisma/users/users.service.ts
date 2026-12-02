@@ -68,7 +68,7 @@ export class UsersService {
           this._notificationService
             .sendEmail(
               account.email,
-              'Your Postiz login was changed',
+              'Your AppMarkit Posting login was changed',
               `An administrator changed the login for your Postiz account. ` +
                 `You can now sign in using ${account.email}. ` +
                 `Your subscription and plan were not changed by this switch — ` +
