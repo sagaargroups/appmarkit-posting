@@ -3,7 +3,7 @@ import { getT } from '@gitroom/react/translation/get.translation.service.backend
 export const dynamic = 'force-dynamic';
 import { ReactNode } from 'react';
 import loadDynamic from 'next/dynamic';
-import { TestimonialComponent } from '@gitroom/frontend/components/auth/testimonial.component';
+import { CapabilitiesComponent } from '@gitroom/frontend/components/auth/capabilities.component';
 import { AttributionComponent } from '@gitroom/frontend/components/auth/attribution.component';
 import { LogoTextComponent } from '@gitroom/frontend/components/ui/logo-text.component';
 import { MantineWrapper } from '@gitroom/react/helpers/mantine.wrapper';
@@ -59,14 +59,15 @@ export default async function AuthLayout({
             </div>
           </div>
         </div>
-        <div className="text-[36px] flex-1 pt-[88px] hidden lg:flex flex-col items-center">
-          <div className="text-center">
-            Over <span className="text-[42px] text-[#FF7A00]">20,000+</span>{' '}
-            Entrepreneurs use
-            <br />
-            AppMarkit Posting To Grow Their Social Presence
+        <div className="text-[34px] flex-1 pt-[88px] hidden lg:flex flex-col items-center">
+          <div className="text-center px-[24px]">
+            Publish, Schedule &amp;{' '}
+            <span className="text-[#FF7A00]">Grow</span> Across Every Channel
+            <div className="text-[15px] text-[#B8B8B8] mt-[10px] font-[400]">
+              Built by AppMarkit Labs for creators, brands, and marketing teams.
+            </div>
           </div>
-          <TestimonialComponent />
+          <CapabilitiesComponent />
         </div>
       </div>
     </MantineWrapper>
