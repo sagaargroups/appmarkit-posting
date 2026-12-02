@@ -181,7 +181,7 @@ export const useMenuItem = () => {
           />
         </svg>
       ),
-      path: 'https://affiliate.postiz.com',
+      path: 'https://appmarkit.com/posting',
       role: ['ADMIN', 'SUPERADMIN', 'USER'],
       requireBilling: true,
     },

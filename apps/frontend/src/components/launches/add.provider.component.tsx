@@ -631,6 +631,11 @@ export const AddProviderComponent: FC<{
             return;
           }
 
+          if (typeof window !== 'undefined' && window.self !== window.top) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+            return;
+          }
+
           window.location.href = url;
         };
         if (isWeb3) {

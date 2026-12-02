@@ -1,3 +1,10 @@
+# AppMarkit Posting (Built on Postiz — GNU AGPL-3.0)
+
+> **AGPL-3.0 Modification Notice (Section 5(a)):**
+> This repository (`sagaargroups/appmarkit-posting`) is a modified fork of [gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app), maintained by **AppMarkit Labs** (`https://appmarkit.com`, hosted at `https://post.appmarkit.com`). Modified on 2026-12-02 to apply AppMarkit Posting branding, Hybrid AppMarkit+Send visual assets, Marketplace iframe embedding support inside `appmarkit.com`, and AppMarkit Labs legal/privacy links (`https://appmarkit.com/privacy`, `https://appmarkit.com/terms`, `https://appmarkit.com/data-deletion`). Licensed under the GNU Affero General Public License v3.0 ([LICENSE](LICENSE)).
+
+---
+
 <p align="center">
   <a href="https://postiz.com/" target="_blank">
   <picture>

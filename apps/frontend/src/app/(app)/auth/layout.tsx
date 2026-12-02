@@ -27,14 +27,44 @@ export default async function AuthLayout({
           <div className="w-full max-w-[440px] mx-auto justify-center gap-[20px] h-full flex flex-col text-white">
             <LogoTextComponent />
             <div className="flex">{children}</div>
+            <div className="text-[11px] text-white/50 flex flex-wrap items-center gap-x-[10px] gap-y-[4px] pt-[4px]">
+              <span>AppMarkit Posting by AppMarkit Labs</span>
+              <span>·</span>
+              <a
+                href="https://github.com/sagaargroups/appmarkit-posting"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white/80"
+              >
+                Built on Postiz (GNU AGPL-3.0)
+              </a>
+              <span>·</span>
+              <a
+                href="https://appmarkit.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white/80"
+              >
+                Privacy
+              </a>
+              <span>·</span>
+              <a
+                href="https://appmarkit.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white/80"
+              >
+                Terms
+              </a>
+            </div>
           </div>
         </div>
         <div className="text-[36px] flex-1 pt-[88px] hidden lg:flex flex-col items-center">
           <div className="text-center">
-            Over <span className="text-[42px] text-[#FC69FF]">20,000+</span>{' '}
+            Over <span className="text-[42px] text-[#FF7A00]">20,000+</span>{' '}
             Entrepreneurs use
             <br />
-            Postiz To Grow Their Social Presence
+            AppMarkit Posting To Grow Their Social Presence
           </div>
           <TestimonialComponent />
         </div>
