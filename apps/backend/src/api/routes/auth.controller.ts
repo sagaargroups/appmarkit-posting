@@ -149,7 +149,69 @@ export class AuthController {
         getOrgFromCookie
       );
 
-      response.cookie('auth', jwt, {
+      this.setSessionCookies(response, jwt, addedOrg);
+
+      response.header('reload', 'true');
+      response.status(200).json({
+        login: true,
+      });
+    } catch (e: any) {
+      response.status(400).type('text/plain').send(e.message);
+    }
+  }
+
+  @Post('/appmarkit-sso')
+  async appmarkitSso(
+    @Req() req: Request,
+    @Body('token') bodyToken: string,
+    @Res({ passthrough: false }) response: Response,
+    @RealIP() ip: string,
+    @UserAgent() userAgent: string
+  ) {
+    try {
+      const authHeader = req.headers.authorization;
+      const token =
+        bodyToken ||
+        (authHeader?.toLowerCase().startsWith('bearer ') ? authHeader.slice(7).trim() : '');
+
+      const getOrgFromCookie = this._authService.getOrgFromCookie(req?.cookies?.org);
+      const { jwt, addedOrg, email } = await this._authService.authenticateAppMarkitSso(
+        token,
+        ip,
+        userAgent,
+        getOrgFromCookie
+      );
+
+      this.setSessionCookies(response, jwt, addedOrg);
+      response.status(200).json({ login: true, email });
+    } catch (e: any) {
+      response.status(401).type('text/plain').send(e?.message || 'AppMarkit SSO failed');
+    }
+  }
+
+  private setSessionCookies(
+    response: Response,
+    jwt: string,
+    addedOrg: boolean | { organizationId: string }
+  ) {
+    response.cookie('auth', jwt, {
+      domain: getCookieUrlFromDomain(process.env.FRONTEND_URL!),
+      ...(!process.env.NOT_SECURED
+        ? {
+            secure: true,
+            httpOnly: true,
+            sameSite: 'none',
+          }
+        : {}),
+      expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365),
+    });
+
+    if (process.env.NOT_SECURED) {
+      response.header('auth', jwt);
+    }
+
+    if (typeof addedOrg !== 'boolean' && addedOrg?.organizationId) {
+      response.cookie('showorg', addedOrg.organizationId, {
         domain: getCookieUrlFromDomain(process.env.FRONTEND_URL!),
         ...(!process.env.NOT_SECURED
           ? {
@@ -162,33 +224,8 @@ export class AuthController {
       });
 
       if (process.env.NOT_SECURED) {
-        response.header('auth', jwt);
+        response.header('showorg', addedOrg.organizationId);
       }
-
-      if (typeof addedOrg !== 'boolean' && addedOrg?.organizationId) {
-        response.cookie('showorg', addedOrg.organizationId, {
-          domain: getCookieUrlFromDomain(process.env.FRONTEND_URL!),
-          ...(!process.env.NOT_SECURED
-            ? {
-                secure: true,
-                httpOnly: true,
-                sameSite: 'none',
-              }
-            : {}),
-          expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365),
-        });
-
-        if (process.env.NOT_SECURED) {
-          response.header('showorg', addedOrg.organizationId);
-        }
-      }
-
-      response.header('reload', 'true');
-      response.status(200).json({
-        login: true,
-      });
-    } catch (e: any) {
-      response.status(400).type('text/plain').send(e.message);
     }
   }
 

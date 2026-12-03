@@ -79,7 +79,7 @@ export function Login() {
             {t('continue_with', 'Continue With')}
           </div>
           <div className="flex flex-col">
-            {isGeneral && genericOauth ? (
+            {genericOauth ? (
               <OauthProvider />
             ) : !isGeneral ? (
               <GithubProvider />

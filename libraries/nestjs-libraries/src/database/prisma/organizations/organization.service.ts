@@ -119,8 +119,10 @@ export class OrganizationService {
         : user.email;
       await this._notificationsService.sendEmail(
         body.email,
-        `${user.name || user.email} invited you to join "${org.name}"`,
-        `${inviter} has invited you to join the "${org.name}" team.<br /><a href="${url}">Accept the invitation</a> to get started.<br />The link will expire in 2 days.`
+        `${user.name || user.email} invited you to join "${org.name}" on Posting by AppMarkit`,
+        `<p style="margin:0 0 14px 0;">${inviter} has invited you to collaborate inside the <strong style="color:#FFFFFF;">${org.name}</strong> workspace.</p>
+         <p style="margin:18px 0;"><a href="${url}" style="display:inline-block;padding:11px 20px;border-radius:10px;background-color:#FF6B00;color:#FFFFFF;font-weight:700;text-decoration:none;">Accept Invitation</a></p>
+         <p style="margin:0;font-size:12px;color:#A1A1AA;">Or open directly: <a href="${url}" style="color:#FF6B00;">${url}</a><br/>This invitation link expires in 2 days.</p>`
       );
     }
     return { url };

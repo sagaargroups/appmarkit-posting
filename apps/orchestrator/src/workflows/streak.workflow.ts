@@ -16,6 +16,12 @@ const { sendEmailAsync, getUserOrgs, setStreak, getLastPublishDate } =
 
 const DAY = 86400000;
 
+function buildStreakMessage(summary: string): string {
+  const launchUrl = 'https://post.appmarkit.com/launches';
+  return `<p style="margin:0 0 16px 0;color:#D4D4D8;">${summary}</p>
+<p style="margin:0;"><a href="${launchUrl}" style="display:inline-block;padding:10px 18px;border-radius:10px;background-color:#FF6B00;color:#FFFFFF;font-weight:700;text-decoration:none;">Launch Posting</a></p>`;
+}
+
 export async function streakWorkflow({
   organizationId,
 }: {
@@ -32,8 +38,10 @@ export async function streakWorkflow({
       }
       await sendEmailAsync(
         user.user.email,
-        'Streak Reminder',
-        '<p>You are about to lose your streak in two hours! schedule a post now to keep it!</p>',
+        'Streak Reminder — Keep your publishing cadence active',
+        buildStreakMessage(
+          'You are about to lose your publishing streak in two hours. Schedule a post now in Posting by AppMarkit to keep your momentum going.'
+        ),
         'bottom'
       );
     }
@@ -59,8 +67,10 @@ export async function streakWorkflow({
       }
       await sendEmailAsync(
         user.user.email,
-        'Streak Ended',
-        '<p>Your streak has ended! You didn\'t post anything in the last 24 hours. Schedule a post now to start a new streak!</p>',
+        'Streak Ended — Start a fresh publishing streak',
+        buildStreakMessage(
+          "Your publishing streak has ended because nothing was published in the last 24 hours. Schedule your next post in Posting by AppMarkit to start a new streak."
+        ),
         'bottom'
       );
     }
@@ -101,8 +111,10 @@ export async function streakWorkflowV2({
       }
       await sendEmailAsync(
         user.user.email,
-        'Streak Ended',
-        "<p>Your streak has ended! You didn't post anything in the last 24 hours. Schedule a post now to start a new streak!</p>",
+        'Streak Ended — Start a fresh publishing streak',
+        buildStreakMessage(
+          "Your publishing streak has ended because nothing was published in the last 24 hours. Schedule your next post in Posting by AppMarkit to start a new streak."
+        ),
         'bottom'
       );
     }

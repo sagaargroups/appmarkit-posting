@@ -68,12 +68,10 @@ export class UsersService {
           this._notificationService
             .sendEmail(
               account.email,
-              'Your AppMarkit Posting login was changed',
-              `An administrator changed the login for your Postiz account. ` +
-                `You can now sign in using ${account.email}. ` +
-                `Your subscription and plan were not changed by this switch — ` +
-                `if you intended to cancel a subscription, please do that ` +
-                `separately from your billing settings.`
+              'Your Posting by AppMarkit login was changed',
+              `<p style="margin:0 0 12px 0;">An administrator updated the login for your <strong style="color:#FFFFFF;">Posting by AppMarkit</strong> account.</p>
+               <p style="margin:0 0 12px 0;">You can now sign in using <strong style="color:#FF6B00;">${account.email}</strong>.</p>
+               <p style="margin:0;color:#A1A1AA;">Your subscription and plan were not changed by this switch &mdash; if you intended to cancel a subscription, please manage that separately from your billing settings.</p>`
             )
             .catch((err) =>
               this._logger.error(`Failed to notify ${account.email}`, err)

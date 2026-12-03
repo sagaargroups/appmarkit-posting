@@ -13,6 +13,7 @@ import { NewsletterService } from '@gitroom/nestjs-libraries/newsletter/newslett
 import { AttributionService } from '@gitroom/nestjs-libraries/services/attribution/attribution.service';
 import { ioRedis } from '@gitroom/nestjs-libraries/redis/redis.service';
 import { makeSecureId } from '@gitroom/nestjs-libraries/services/make.secure.id';
+import { verifyAppMarkitSsoToken } from '@gitroom/backend/services/auth/providers/oauth.provider';
 
 @Injectable()
 export class AuthService {
@@ -23,6 +24,21 @@ export class AuthService {
     private _providerManager: AuthProviderManager,
     private _attributionService: AttributionService
   ) {}
+
+  private formatAuthActionEmail(
+    intro: string,
+    ctaLabel: string,
+    relativePath: string,
+    expiryNote?: string
+  ): string {
+    const frontendBase = (
+      process.env.FRONTEND_URL || 'https://post.appmarkit.com'
+    ).replace(/\/+$/, '');
+    const actionUrl = `${frontendBase}${relativePath}`;
+    return `<p style="margin:0 0 16px 0;color:#D4D4D8;">${intro}</p>
+<p style="margin:20px 0;"><a href="${actionUrl}" style="display:inline-block;padding:12px 22px;border-radius:10px;background-color:#FF6B00;color:#FFFFFF;font-weight:700;text-decoration:none;">${ctaLabel}</a></p>
+${expiryNote ? `<p style="margin:0 0 10px 0;font-size:13px;color:#F59E0B;">${expiryNote}</p>` : ''}<p style="margin:0;font-size:12px;color:#A1A1AA;">If the button does not work, open this link directly:<br/><a href="${actionUrl}" style="color:#FF6B00;word-break:break-all;">${actionUrl}</a></p>`;
+  }
   async canRegister(provider: string) {
     if (
       process.env.DISABLE_REGISTRATION !== 'true' ||
@@ -81,8 +97,12 @@ export class AuthService {
         const obj = { addedOrg, jwt: await this.jwt(create.users[0].user) };
         await this._emailService.sendEmailSync(
           body.email,
-          'Activate your account',
-          `Click <a href="${process.env.FRONTEND_URL}/auth/activate/${obj.jwt}">here</a> to activate your account`
+          'Activate your Posting by AppMarkit account',
+          this.formatAuthActionEmail(
+            'Welcome to Posting by AppMarkit. Confirm your email address to activate your account and launch your workspace.',
+            'Activate Account',
+            `/auth/activate/${obj.jwt}`
+          )
         );
         return obj;
       }
@@ -278,8 +298,13 @@ export class AuthService {
 
     await this._emailService.sendEmailSync(
       user.email,
-      'Reset your password',
-      `You have requested to reset your password. <br />Click <a href="${process.env.FRONTEND_URL}/auth/forgot/${resetValues}">here</a> to reset your password<br />The link will expire in 20 minutes`
+      'Reset your Posting by AppMarkit password',
+      this.formatAuthActionEmail(
+        'We received a request to reset the password for your Posting by AppMarkit account.',
+        'Reset Password',
+        `/auth/forgot/${resetValues}`,
+        'This password reset link will expire in 20 minutes.'
+      )
     );
   }
 
@@ -331,8 +356,12 @@ export class AuthService {
 
     await this._emailService.sendEmailSync(
       user.email,
-      'Activate your account',
-      `Click <a href="${process.env.FRONTEND_URL}/auth/activate/${jwt}">here</a> to activate your account`
+      'Activate your Posting by AppMarkit account',
+      this.formatAuthActionEmail(
+        'Confirm your email address to activate your Posting by AppMarkit account.',
+        'Activate Account',
+        `/auth/activate/${jwt}`
+      )
     );
 
     return true;
@@ -388,6 +417,52 @@ export class AuthService {
     }
 
     return { token: await this.storeProviderToken(provider, token) };
+  }
+
+  async authenticateAppMarkitSso(
+    token: string,
+    ip: string,
+    userAgent: string,
+    addToOrg?: boolean | { orgId: string; role: 'USER' | 'ADMIN'; id: string }
+  ) {
+    const profile = await verifyAppMarkitSsoToken(token);
+    const normalizedEmail = profile.email.toLowerCase().trim();
+
+    let user =
+      (await this._userService.getUserByProvider(profile.id, Provider.GENERIC)) ||
+      (await this._userService.getUserByEmail(normalizedEmail));
+
+    if (!user) {
+      if (!(await this.canRegister(Provider.GENERIC))) {
+        throw new Error('Registration is disabled');
+      }
+      const companyName = profile.name?.trim() || normalizedEmail.split('@')[0] || 'Workspace';
+      const created = await this._organizationService.createOrgAndUser(
+        {
+          company: companyName,
+          email: normalizedEmail,
+          password: '',
+          provider: Provider.GENERIC,
+          providerId: profile.id,
+          datafast_visitor_id: '',
+        },
+        ip,
+        userAgent
+      );
+      user = created.users[0].user;
+    }
+
+    const addedOrg =
+      addToOrg && typeof addToOrg !== 'boolean'
+        ? await this._organizationService.addUserToOrg(
+            user.id,
+            addToOrg.id,
+            addToOrg.orgId,
+            addToOrg.role
+          )
+        : false;
+
+    return { addedOrg, jwt: await this.jwt(user), email: normalizedEmail };
   }
 
   private async jwt(user: User) {

@@ -34,26 +34,22 @@ export class AgenciesService {
     await this._agenciesRepository.approveOrDecline(action, id);
     const agency = await this._agenciesRepository.getAgencyById(id);
 
+    const frontendUrl = (
+      process.env.FRONTEND_URL || 'https://post.appmarkit.com'
+    ).replace(/\/+$/, '');
+    const supportEmail =
+      process.env.APPMARKIT_POSTING_SUPPORT_EMAIL || 'posting@appmarkit.com';
+    const agencyAdminEmail =
+      process.env.APPMARKIT_POSTING_AGENCY_EMAIL || supportEmail;
+
     if (action === 'approve') {
       await this._notificationService.sendEmail(
         agency?.user?.email!,
-        'Your Agency has been approved and added to AppMarkit Posting 🚀',
-        `
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Agency has been approved and added to AppMarkit Posting 🚀</title>
-</head>
-
-<body style="font-family: Arial, sans-serif; margin: 0; padding: 0;">
-  Hi there, <br /><br />
-  Your agency ${agency?.name} has been added to AppMarkit Posting!<br />
-  You can <a href="https://postiz.com/agencies/${agency?.slug}">check it here</a><br />
-  It will appear on the main agency of AppMarkit Posting in the next 24 hours.<br /><br />
-</body>
-</html>`
+        'Your Agency has been approved on Posting by AppMarkit',
+        `<p style="margin:0 0 12px 0;">Hi there,</p>
+         <p style="margin:0 0 14px 0;">Your agency <strong style="color:#FFFFFF;">${agency?.name}</strong> has been approved and added to <strong style="color:#FF6B00;">Posting by AppMarkit</strong>.</p>
+         <p style="margin:18px 0;"><a href="${frontendUrl}/agencies/${agency?.slug}" style="display:inline-block;padding:10px 18px;border-radius:10px;background-color:#FF6B00;color:#FFFFFF;font-weight:700;text-decoration:none;">View Agency Profile</a></p>
+         <p style="margin:0;font-size:13px;color:#A1A1AA;">It will appear in the main directory within 24 hours.</p>`
       );
 
       return;
@@ -61,22 +57,10 @@ export class AgenciesService {
 
     await this._notificationService.sendEmail(
       agency?.user?.email!,
-      'Your Agency has been declined 😔',
-      `
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Agency has been declined</title>
-</head>
-
-<body style="font-family: Arial, sans-serif; margin: 0; padding: 0;">
-  Hi there, <br /><br />
-  Your agency ${agency?.name} has been declined to AppMarkit Posting!<br />
-  If you think we have made a mistake, please reply to this email and let us know
-</body>
-</html>`
+      'Update on your Posting by AppMarkit agency application',
+      `<p style="margin:0 0 12px 0;">Hi there,</p>
+       <p style="margin:0 0 12px 0;">Your agency <strong style="color:#FFFFFF;">${agency?.name}</strong> could not be approved for Posting by AppMarkit at this time.</p>
+       <p style="margin:0;color:#A1A1AA;">If you believe this was a mistake, reply directly or reach out to <a href="mailto:${supportEmail}" style="color:#FF6B00;">${supportEmail}</a>.</p>`
     );
 
     return;
@@ -84,132 +68,120 @@ export class AgenciesService {
 
   async createAgency(user: User, body: CreateAgencyDto) {
     const agency = await this._agenciesRepository.createAgency(user, body);
+    const frontendUrl = (
+      process.env.FRONTEND_URL || 'https://post.appmarkit.com'
+    ).replace(/\/+$/, '');
+    const agencyAdminEmail =
+      process.env.APPMARKIT_POSTING_AGENCY_EMAIL || 'posting@appmarkit.com';
     await this._notificationService.sendEmail(
-      'nevo@postiz.com',
-      'New agency created',
+      agencyAdminEmail,
+      'New agency created on Posting by AppMarkit',
       `
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Email Template</title>
-</head>
-
-<body style="font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4;">
-    <table align="center" cellpadding="0" cellspacing="0" style="max-width: 600px; width: 100%; background-color: #ffffff; margin-top: 20px; border: 1px solid #ddd;">
+    <table align="center" cellpadding="0" cellspacing="0" style="max-width: 600px; width: 100%; background-color: #111114; border: 1px solid #27272A; border-radius: 12px; color: #F4F4F5;">
         <tr>
-            <td style="padding: 0 20px 20px 20px; text-align: center;">
+            <td style="padding: 20px; text-align: center;">
                 <!-- Website -->
                 <a href="${
                   body.website
-                }" style="text-decoration: none; color: #007bff;">${
+                }" style="text-decoration: none; color: #FF6B00; font-weight: 600;">${
         body.website
       }</a>
             </td>
         </tr>
         <tr>
-            <td style="padding: 20px; text-align: center;">
+            <td style="padding: 20px; text-align: center; border-top: 1px solid #27272A;">
                 <!-- Social Media Links -->
-                <p style="margin: 10px 0; font-size: 16px;">
-                    Social Medias:
+                <p style="margin: 10px 0; font-size: 14px; color: #D4D4D8;">
+                    Social Channels:<br />
                     <a href="${
                       body.facebook
-                    }" style="margin: 0 10px; text-decoration: none; color: #007bff;">${
+                    }" style="margin: 0 10px; text-decoration: none; color: #FF6B00;">${
         body.facebook
       }</a><br />
                     <a href="${
                       body.instagram
-                    }" style="margin: 0 10px; text-decoration: none; color: #007bff;">${
+                    }" style="margin: 0 10px; text-decoration: none; color: #FF6B00;">${
         body.instagram
       }</a><br />
                     <a href="${
                       body.twitter
-                    }" style="margin: 0 10px; text-decoration: none; color: #007bff;">${
+                    }" style="margin: 0 10px; text-decoration: none; color: #FF6B00;">${
         body.twitter
       }</a><br />
                     <a href="${
                       body.linkedIn
-                    }" style="margin: 0 10px; text-decoration: none; color: #007bff;">${
+                    }" style="margin: 0 10px; text-decoration: none; color: #FF6B00;">${
         body.linkedIn
       }</a><br />
                     <a href="${
                       body.youtube
-                    }" style="margin: 0 10px; text-decoration: none; color: #007bff;">${
+                    }" style="margin: 0 10px; text-decoration: none; color: #FF6B00;">${
         body.youtube
       }</a><br />
                     <a href="${
                       body.tiktok
-                    }" style="margin: 0 10px; text-decoration: none; color: #007bff;">${
+                    }" style="margin: 0 10px; text-decoration: none; color: #FF6B00;">${
         body.tiktok
       }</a>
                 </p>
             </td>
         </tr>
         <tr>
-            <td style="padding: 20px;">
-                <!-- Short Description -->
-                <h2 style="text-align: center; color: #333;">Logo</h2>
-                <p style="text-align: center; color: #555; font-size: 16px;">
-                  <img src="${body.logo.path}" width="60" height="60" />
+            <td style="padding: 20px; border-top: 1px solid #27272A;">
+                <h2 style="text-align: center; color: #FFFFFF; font-size: 15px; margin: 0 0 10px 0;">Logo</h2>
+                <p style="text-align: center; margin: 0;">
+                  <img src="${body.logo.path}" width="60" height="60" style="border-radius: 10px;" />
                 </p>
             </td>
         </tr>
         <tr>
-            <td style="padding: 20px;">
-                <!-- Short Description -->
-                <h2 style="text-align: center; color: #333;">Name</h2>
-                <p style="text-align: center; color: #555; font-size: 16px;">${
+            <td style="padding: 20px; border-top: 1px solid #27272A;">
+                <h2 style="text-align: center; color: #FFFFFF; font-size: 15px; margin: 0 0 6px 0;">Name</h2>
+                <p style="text-align: center; color: #D4D4D8; font-size: 14px; margin: 0;">${
                   body.name
                 }</p>
             </td>
         </tr>
         <tr>
-            <td style="padding: 20px;">
-                <!-- Short Description -->
-                <h2 style="text-align: center; color: #333;">Short Description</h2>
-                <p style="text-align: center; color: #555; font-size: 16px;">${
+            <td style="padding: 20px; border-top: 1px solid #27272A;">
+                <h2 style="text-align: center; color: #FFFFFF; font-size: 15px; margin: 0 0 6px 0;">Short Description</h2>
+                <p style="text-align: center; color: #D4D4D8; font-size: 14px; margin: 0;">${
                   body.shortDescription
                 }</p>
             </td>
         </tr>
         <tr>
-            <td style="padding: 20px;">
-                <!-- Description -->
-                <h2 style="text-align: center; color: #333;">Description</h2>
-                <p style="text-align: center; color: #555; font-size: 16px;">${
+            <td style="padding: 20px; border-top: 1px solid #27272A;">
+                <h2 style="text-align: center; color: #FFFFFF; font-size: 15px; margin: 0 0 6px 0;">Description</h2>
+                <p style="text-align: center; color: #D4D4D8; font-size: 14px; margin: 0;">${
                   body.description
                 }</p>
             </td>
         </tr>
         <tr>
-            <td style="padding: 20px;">
-                <!-- Niches -->
-                <h2 style="text-align: center; color: #333;">Niches</h2>
-                <p style="text-align: center; color: #555; font-size: 16px;">${body.niches.join(
-                  ','
+            <td style="padding: 20px; border-top: 1px solid #27272A;">
+                <h2 style="text-align: center; color: #FFFFFF; font-size: 15px; margin: 0 0 6px 0;">Niches</h2>
+                <p style="text-align: center; color: #D4D4D8; font-size: 14px; margin: 0;">${body.niches.join(
+                  ', '
                 )}</p>
             </td>
         </tr>
         <tr>
-            <td style="padding: 20px; text-align: center; background-color: #000;">
-                <a href="https://postiz.com/agencies/action/approve/${
+            <td style="padding: 24px 20px; text-align: center; background-color: #09090B; border-top: 1px solid #27272A;">
+                <a href="${frontendUrl}/agencies/action/approve/${
                   agency.id
-                }" style="margin: 0 10px; text-decoration: none; color: #007bff;">To approve click here</a><br /><br /><br />
-                <a href="https://postiz.com/agencies/action/decline/${
+                }" style="display: inline-block; margin: 6px 8px; padding: 10px 20px; border-radius: 10px; background-color: #FF6B00; text-decoration: none; color: #FFFFFF; font-weight: 700;">Approve Agency</a>
+                <a href="${frontendUrl}/agencies/action/decline/${
                   agency.id
-                }" style="margin: 0 10px; text-decoration: none; color: #007bff;">To decline click here</a><br /><br /><br />
+                }" style="display: inline-block; margin: 6px 8px; padding: 10px 20px; border-radius: 10px; border: 1px solid #3F3F46; background-color: #18181B; text-decoration: none; color: #E4E4E7; font-weight: 600;">Decline Agency</a>
             </td>
         </tr>
         <tr>
-            <td style="padding: 20px; text-align: center; background-color: #f4f4f4;">
-                <p style="color: #777; font-size: 14px;">&copy; 2024 Your Gitroom Limited All rights reserved.</p>
+            <td style="padding: 18px 20px; text-align: center; background-color: #0C0C0F; border-top: 1px solid #27272A;">
+                <p style="margin: 0; color: #71717A; font-size: 12px;">Posting by AppMarkit &middot; Built on GNU AGPL-3.0 (sagaargroups/appmarkit-posting) &middot; posting@appmarkit.com</p>
             </td>
         </tr>
     </table>
-</body>
-
-</html>
     `
     );
     return agency;

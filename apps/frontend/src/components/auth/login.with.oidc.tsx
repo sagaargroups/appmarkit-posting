@@ -5,10 +5,10 @@ import { useT } from '@gitroom/react/translation/get.transation.service.client';
 import { useVariables } from '@gitroom/react/helpers/variable.context';
 
 export const LoginWithOidc = () => {
-  const { isGeneral, genericOauth } = useVariables();
+  const { genericOauth } = useVariables();
   const t = useT();
 
-  if (!(isGeneral && genericOauth)) {
+  if (!genericOauth) {
     return null;
   }
 
