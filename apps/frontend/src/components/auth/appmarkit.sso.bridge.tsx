@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { useVariables } from '@gitroom/react/helpers/variable.context';
 import { setCookie } from '@gitroom/frontend/components/layout/layout.context';
 
@@ -17,7 +17,7 @@ const TRUSTED_HOST_ORIGINS = [
  *  - Exchanges ?token= or APPMARKIT_AUTH_BOOTSTRAP Golden SSO JWT for a Posting cookie
  *  - Syncs APPMARKIT_REFRESH_TOKEN and live APPMARKIT_THEME_CHANGE CSS tokens
  */
-export function AppMarkitSsoBridge() {
+export function AppMarkitSsoBridge(): ReactNode {
   const { backendUrl, isSecured } = useVariables();
   const inFlightRef = useRef<string | null>(null);
 
