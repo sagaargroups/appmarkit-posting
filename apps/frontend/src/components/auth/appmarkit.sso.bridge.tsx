@@ -12,7 +12,7 @@ const TRUSTED_HOST_ORIGINS = [
 ];
 
 /**
- * Dual-mode iframe bridge inside Posting by AppMarkit:
+ * Dual-mode iframe bridge inside AppMarkit Posting:
  *  - Announces APPMARKIT_READY when running inside AppMarkit dashboard iframe
  *  - Exchanges ?token= or APPMARKIT_AUTH_BOOTSTRAP Golden SSO JWT for a Posting cookie
  *  - Syncs APPMARKIT_REFRESH_TOKEN and live APPMARKIT_THEME_CHANGE CSS tokens

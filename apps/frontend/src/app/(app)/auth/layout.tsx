@@ -6,6 +6,7 @@ import loadDynamic from 'next/dynamic';
 import { CapabilitiesComponent } from '@gitroom/frontend/components/auth/capabilities.component';
 import { AttributionComponent } from '@gitroom/frontend/components/auth/attribution.component';
 import { LogoTextComponent } from '@gitroom/frontend/components/ui/logo-text.component';
+import Link from 'next/link';
 import { MantineWrapper } from '@gitroom/react/helpers/mantine.wrapper';
 import { Toaster } from '@gitroom/react/toaster/toaster';
 const ReturnUrlComponent = loadDynamic(() => import('./return.url.component'));
@@ -25,10 +26,14 @@ export default async function AuthLayout({
         <AttributionComponent />
         <div className="flex flex-col py-[40px] px-[20px] flex-1 lg:w-[600px] lg:flex-none rounded-[12px] text-white p-[12px] bg-[#1A1919]">
           <div className="w-full max-w-[440px] mx-auto justify-center gap-[20px] h-full flex flex-col text-white">
-            <LogoTextComponent />
+            <Link href="/" className="w-fit hover:opacity-90 transition-opacity">
+              <LogoTextComponent />
+            </Link>
             <div className="flex">{children}</div>
             <div className="text-[11px] text-white/50 flex flex-wrap items-center gap-x-[10px] gap-y-[4px] pt-[4px]">
-              <span>AppMarkit Posting by AppMarkit</span>
+              <Link href="/" className="underline hover:text-white/80">
+                AppMarkit Posting
+              </Link>
               <span>·</span>
               <a
                 href="https://github.com/sagaargroups/appmarkit-posting"
@@ -39,26 +44,26 @@ export default async function AuthLayout({
                 Open Source (GNU AGPL-3.0)
               </a>
               <span>·</span>
-              <a
+              <Link
                 href="/privacy"
                 className="underline hover:text-white/80"
               >
                 Privacy
-              </a>
+              </Link>
               <span>·</span>
-              <a
+              <Link
                 href="/terms"
                 className="underline hover:text-white/80"
               >
                 Terms
-              </a>
+              </Link>
               <span>·</span>
-              <a
+              <Link
                 href="/data-deletion"
                 className="underline hover:text-white/80"
               >
                 Data Deletion
-              </a>
+              </Link>
             </div>
           </div>
         </div>

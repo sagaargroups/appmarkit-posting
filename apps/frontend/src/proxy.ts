@@ -47,6 +47,7 @@ export async function proxy(request: NextRequest) {
     nextUrl.pathname === '/privacy' ||
     nextUrl.pathname === '/terms' ||
     nextUrl.pathname === '/data-deletion' ||
+    nextUrl.pathname === '/cookies' ||
     nextUrl.pathname.startsWith('/uploads/') ||
     nextUrl.pathname.startsWith('/p/') ||
     nextUrl.pathname.startsWith('/provider/') ||
@@ -99,6 +100,18 @@ export async function proxy(request: NextRequest) {
 
   const org = nextUrl.searchParams.get('org');
   const url = new URL(nextUrl).search;
+  const isPublicHomepage =
+    nextUrl.pathname === '/' &&
+    !authCookie &&
+    !nextUrl.searchParams.get('org') &&
+    !nextUrl.searchParams.has('token') &&
+    !nextUrl.searchParams.get('provider') &&
+    !nextUrl.searchParams.get('loggedAuth');
+
+  if (isPublicHomepage) {
+    return topResponse;
+  }
+
   if (!nextUrl.pathname.startsWith('/auth') && !authCookie) {
     const providers = ['google', 'settings'];
     const findIndex = providers.find((p) => nextUrl.href.indexOf(p) > -1);

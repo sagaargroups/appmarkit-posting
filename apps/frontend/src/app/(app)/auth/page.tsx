@@ -8,7 +8,7 @@ import { getT } from '@gitroom/react/translation/get.translation.service.backend
 import { LoginWithOidc } from '@gitroom/frontend/components/auth/login.with.oidc';
 export const metadata: Metadata = {
   title: `${isGeneralServerSide() ? 'AppMarkit Posting' : 'Gitroom'} Register`,
-  description: 'AppMarkit Posting social media scheduling & publishing workspace by AppMarkit',
+  description: 'AppMarkit Posting social media scheduling & publishing workspace',
 };
 export default async function Auth(params: {searchParams: Promise<{provider: string}>}) {
   const t = await getT();

@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.side';
 export const metadata: Metadata = {
   title: `${isGeneralServerSide() ? 'AppMarkit Posting' : 'Gitroom'} Login`,
-  description: 'AppMarkit Posting social media scheduling & publishing workspace by AppMarkit',
+  description: 'AppMarkit Posting social media scheduling & publishing workspace',
 };
 export default async function Auth() {
   return <Login />;
