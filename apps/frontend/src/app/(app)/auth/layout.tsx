@@ -36,25 +36,28 @@ export default async function AuthLayout({
                 rel="noopener noreferrer"
                 className="underline hover:text-white/80"
               >
-                Built on Postiz (GNU AGPL-3.0)
+                Open Source (GNU AGPL-3.0)
               </a>
               <span>·</span>
               <a
-                href="https://appmarkit.com/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/privacy"
                 className="underline hover:text-white/80"
               >
                 Privacy
               </a>
               <span>·</span>
               <a
-                href="https://appmarkit.com/terms"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/terms"
                 className="underline hover:text-white/80"
               >
                 Terms
+              </a>
+              <span>·</span>
+              <a
+                href="/data-deletion"
+                className="underline hover:text-white/80"
+              >
+                Data Deletion
               </a>
             </div>
           </div>

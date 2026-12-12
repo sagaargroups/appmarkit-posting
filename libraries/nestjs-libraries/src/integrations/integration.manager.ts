@@ -87,6 +87,12 @@ export class IntegrationManager {
   // provider through the new provider's OAuth and migrates the channel in
   // place, keeping its id, scheduled posts and settings.
   isHiddenProvider(identifier: string) {
+    // Isolate Google Business Profile behind its own dedicated OAuth client so
+    // it never mixes with YouTube OAuth consent/verification until configured.
+    if (identifier === 'gmb' && !process.env.GOOGLE_GMB_CLIENT_ID) {
+      return true;
+    }
+
     return (process.env.HIDDEN_PROVIDERS || '')
       .split(',')
       .map((p) => p.trim())
