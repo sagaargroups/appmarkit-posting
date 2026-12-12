@@ -28,7 +28,7 @@ const useFaqList = () => {
     {
       title: t(
         'faq_can_i_trust_postiz_gitroom',
-        `Can I trust ${isGeneral ? 'Postiz' : 'Gitroom'}?`
+        `Can I trust ${isGeneral ? 'AppMarkit Posting' : 'Gitroom'}?`
       ),
       description: t(
         'faq_postiz_gitroom_is_proudly_open_source',
@@ -36,7 +36,7 @@ const useFaqList = () => {
           isGeneral ? 'AppMarkit Posting' : 'Gitroom'
         } is proudly open-source! We believe in an ethical and transparent culture, meaning that ${
           isGeneral ? 'AppMarkit Posting' : 'Gitroom'
-        } will live forever. You can check out the entire code or use it for personal projects. To view the open-source repository, <a href="https://github.com/gitroomhq/postiz-app" target="_blank" style="text-decoration: underline;">click here</a>.`
+        } will live forever. You can check out the entire code or use it for personal projects. To view the open-source repository, <a href="https://github.com/sagaargroups/appmarkit-posting" target="_blank" style="text-decoration: underline;">click here</a>.`
       ),
     },
     {

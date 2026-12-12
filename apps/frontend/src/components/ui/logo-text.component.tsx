@@ -15,7 +15,7 @@ export const LogoTextComponent = () => {
           AppMarkit <span className="text-[#FF7A00]">Posting</span>
         </span>
         <span className="text-[11px] font-medium opacity-60 tracking-[0.02em]">
-          by AppMarkit Labs · Built on Postiz
+          Social Publishing Workspace by AppMarkit
         </span>
       </div>
     </div>

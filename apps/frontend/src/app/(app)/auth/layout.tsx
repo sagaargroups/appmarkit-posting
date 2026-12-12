@@ -28,7 +28,7 @@ export default async function AuthLayout({
             <LogoTextComponent />
             <div className="flex">{children}</div>
             <div className="text-[11px] text-white/50 flex flex-wrap items-center gap-x-[10px] gap-y-[4px] pt-[4px]">
-              <span>AppMarkit Posting by AppMarkit Labs</span>
+              <span>AppMarkit Posting by AppMarkit</span>
               <span>·</span>
               <a
                 href="https://github.com/sagaargroups/appmarkit-posting"
@@ -64,7 +64,7 @@ export default async function AuthLayout({
             Publish, Schedule &amp;{' '}
             <span className="text-[#FF7A00]">Grow</span> Across Every Channel
             <div className="text-[15px] text-[#B8B8B8] mt-[10px] font-[400]">
-              Built by AppMarkit Labs for creators, brands, and marketing teams.
+              Built by AppMarkit for creators, brands, and marketing teams.
             </div>
           </div>
           <CapabilitiesComponent />
